@@ -13,7 +13,7 @@ Get number and read it back → `verify_account` → data left? → `check_outag
 | Tools | 4 custom functions on the Mesa sandbox API |
 
 ## Try it
-**Call it in your browser: https://yvedant34-lang.github.io/airtel-internet-support-agent/**
+**Call it in your browser: https://airtel-support-agent.vercel.app/** ([same page on GitHub Pages](https://yvedant34-lang.github.io/airtel-internet-support-agent/))
 
 Test caller: mobile `9100000204`, last four digits `3388`, "no internet since morning".
 

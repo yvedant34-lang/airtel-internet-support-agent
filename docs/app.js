@@ -5,7 +5,8 @@ const PUBLIC_KEY = 'pk_6c39b80c3e05729ebabc245d41433648';
 const $ = id => document.getElementById(id);
 const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid'), handoff: $('handoff'), handoffText: $('handofftext') };
 const ERRORS = {
-  microphone_denied: 'The microphone is blocked. Allow it in your browser settings, then start again.',
+  microphone_denied: 'The microphone is blocked here. Allow it in your browser settings, or open this page in Chrome.',
+  no_microphone: 'No microphone was found. Connect one, then start again.',
   at_capacity: 'The call limit is reached for now. Try again in a few minutes.',
   mint_failed: 'The call could not be set up. Check your connection and try again.',
   connect_failed: 'The call could not connect. Check your connection and try again.',
@@ -121,8 +122,19 @@ ui.start.addEventListener('click', async () => {
   ui.clock.textContent = 'Connecting';
   view('wait');
   say('Allow the microphone if your browser asks.');
+  // Ask for the microphone first: a blocked one must not use up a call slot.
+  let mic;
+  try { mic = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { ui.clock.textContent = 'Not started'; return fail({ code: e && e.name === 'NotFoundError' ? 'no_microphone' : 'microphone_denied' }); }
+  if (!document.body.classList.contains('wait')) return mic.getTracks().forEach(t => t.stop());
   try { await call.start(); } catch (e) { if (document.body.classList.contains('wait')) fail(e); }
+  mic.getTracks().forEach(t => t.stop());
   if (!startedAt) ui.clock.textContent = 'Not started';
 });
-ui.end.addEventListener('click', () => call && call.stop());
+ui.end.addEventListener('click', () => {
+  if (!call) return;
+  const idle = document.body.classList.contains('wait') && ['idle', 'ended'].includes(call.getState());
+  if (idle) { view('idle'); ui.clock.textContent = 'Not started'; return say('Call cancelled.'); }
+  call.stop();
+});
 ui.mute.addEventListener('click', () => setMuted(!call.isMuted()));
