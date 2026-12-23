@@ -26,6 +26,8 @@ h1,h2{font-size:32px;line-height:1.05;letter-spacing:-.64px;text-wrap:balance}
 h3{font-size:20px;line-height:1;letter-spacing:-.4px}
 .status{font-size:20px;line-height:1.2;max-width:36ch;min-height:24px;text-wrap:balance}
 .status.bad{color:var(--white);border-top:1px solid var(--ember);padding-top:16px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.live .pick,.wait .pick{display:none}
+.cue{width:100%;font-size:20px;line-height:1.2;border-left:1px solid var(--ember);padding-left:16px}
 .controls{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .meta{font:11px/1.4 var(--mono);letter-spacing:-.22px}
 section{max-width:1400px;margin:0 auto;padding:80px 24px;scroll-margin-top:0}

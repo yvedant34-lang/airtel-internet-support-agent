@@ -15,7 +15,7 @@ Get number and read it back → `verify_account` → data left? → `check_outag
 ## Try it
 **Call it in your browser: https://airtel-support-agent.vercel.app/** ([same page on GitHub Pages](https://yvedant34-lang.github.io/airtel-internet-support-agent/))
 
-Test caller: mobile `9100000204`, last four digits `3388`, "no internet since morning".
+Test caller: mobile `9100000204`, last four digits of the **account number** `3388`, "no internet since morning". Your own mobile number will not be found: the sandbox only knows its test callers. The page shows what to say at each step. Up to two calls can run at once.
 
 ## What is here
 | Path | What |
@@ -44,4 +44,4 @@ Test caller: mobile `9100000204`, last four digits `3388`, "no internet since mo
 - Business numbers are estimates. See `scripts/business_case.py`.
 
 ## Keys
-No secret key is stored in this repo. The class key and the Bolna API key live only in Bolna. The `pk_` value in `docs/index.html` is a public web-call key: it only starts calls from this site and is capped at 30 calls a day, 5 minutes each.
+No secret key is stored in this repo. The class key and the Bolna API key live only in Bolna. The `pk_` value in `docs/app.js` is a public web-call key: it only starts calls from the two pages above and is capped at 30 calls a day, 5 minutes each.

@@ -3,17 +3,52 @@ const AGENT_ID = '7cee22a6-d677-4df4-9f49-64d67f6147b5';
 const PUBLIC_KEY = 'pk_6c39b80c3e05729ebabc245d41433648';
 
 const $ = id => document.getElementById(id);
-const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid'), handoff: $('handoff'), handoffText: $('handofftext') };
+const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid'), handoff: $('handoff'), handoffText: $('handofftext'), pick: $('pick'), who: $('who'), cue: $('cue') };
 const ERRORS = {
   microphone_denied: 'The microphone is blocked here. Allow it in your browser settings, or open this page in Chrome.',
   no_microphone: 'No microphone was found. Connect one, then start again.',
+  other_tab: 'A call is already open in another tab. End it there first, so two voices do not overlap.',
   at_capacity: 'The call limit is reached for now. Try again in a few minutes.',
   mint_failed: 'The call could not be set up. Check your connection and try again.',
   connect_failed: 'The call could not connect. Check your connection and try again.',
   call_rejected: 'The agent did not take the call. Try again in a moment.',
   autoplay_blocked: 'Your browser blocked the sound. Press start call again.'
 };
-let call, timer, startedAt, failed;
+let call, timer, startedAt, failed, release;
+let caller = ui.pick.querySelector('[aria-pressed=true]').dataset;
+
+ui.pick.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  for (const x of ui.pick.children) x.setAttribute('aria-pressed', x === b);
+  caller = b.dataset;
+  ui.who.replaceChildren(`Mobile ${caller.m} `, Object.assign(document.createElement('i'), { textContent: '•' }), ` Account number, last 4: ${caller.a}`);
+});
+
+// One call at a time in this browser: two open tabs would talk over each other.
+function takeLine() {
+  if (!navigator.locks) return Promise.resolve(true);
+  return new Promise(ok => navigator.locks.request('support-call', { ifAvailable: true }, lock => {
+    if (!lock) return ok(false);
+    ok(true);
+    return new Promise(done => { release = done; });
+  }));
+}
+function freeLine() { if (release) release(); release = null; }
+
+// Tells a tester what to say next, from the agent's last words.
+function cue(lines) {
+  const last = lines.filter(l => l.role === 'assistant').pop();
+  const t = last ? last.text : '', digits = s => s.replace(/\s/g, '').split('').join(' ');
+  const c = /(could not find|no account)/i.test(t) ? `This demo only knows its test callers. Say “${digits(caller.m)}”`
+    : /last (4|four) digits/i.test(t) ? `Say “${digits(caller.a)}”`
+    : /is that right/i.test(t) ? 'If the number is right, say “yes”'
+    : /what is wrong/i.test(t) ? `Say “${caller.p}”`
+    : /mobile number/i.test(t) ? `Say “${digits(caller.m)}”` : '';
+  ui.cue.hidden = !c;
+  ui.cue.textContent = c;
+  say(c || 'Connected. Speak normally, you can interrupt.');
+}
 
 function say(text, bad) { ui.status.textContent = text; ui.status.classList.toggle('bad', !!bad); }
 
@@ -26,6 +61,7 @@ function view(state) { // idle | wait | live
   ui.mute.hidden = state !== 'live';
   ui.end.hidden = state === 'idle';
   ui.end.textContent = state === 'wait' ? 'Cancel' : 'End call';
+  if (state === 'idle') { freeLine(); ui.cue.hidden = true; }
   if (state !== 'live') { ui.mark.style.setProperty('--v', 0); clearInterval(timer); setMuted(false); }
 }
 
@@ -76,6 +112,7 @@ function draw() {
     return row;
   }));
   if (stick) ui.log.scrollTop = ui.log.scrollHeight;
+  if (document.body.classList.contains('live')) cue(lines);
   const id = findTicket(lines);
   ui.ticket.hidden = !id;
   ui.ticketId.textContent = id;
@@ -121,6 +158,7 @@ ui.start.addEventListener('click', async () => {
   ui.log.replaceChildren();
   ui.clock.textContent = 'Connecting';
   view('wait');
+  if (!await takeLine()) { ui.clock.textContent = 'Not started'; return fail({ code: 'other_tab' }); }
   say('Allow the microphone if your browser asks.');
   // Ask for the microphone first: a blocked one must not use up a call slot.
   let mic;

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed&family=Inter&family=Noto+Sans+Devanagari&family=Roboto+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <a class="skip" href="#call">Skip to the call</a>
@@ -35,6 +35,12 @@
       </svg>
       <h1>Internet support</h1>
       <p class="status" id="status" role="status">Talk to the voice agent in English or Hindi</p>
+      <div class="pick" id="pick" role="group" aria-label="Choose a test caller">
+        <button class="pill" type="button" aria-pressed="true" data-m="91000 00204" data-a="3388" data-p="No internet since morning">Line fault</button>
+        <button class="pill" type="button" aria-pressed="false" data-m="91000 00201" data-a="4821" data-p="My internet is down">Area outage</button>
+        <button class="pill" type="button" aria-pressed="false" data-m="91000 00202" data-a="1137" data-p="Mobile data stopped">Data used up</button>
+      </div>
+      <p class="meta" id="who">Mobile 91000 00204 <i>•</i> Account number, last 4: 3388</p>
       <div class="controls">
         <button class="pill big" id="start" type="button">Start call</button>
         <button class="pill" id="mute" type="button" aria-pressed="false" hidden>Mute</button>
@@ -55,6 +61,7 @@
   <div class="grid">
     <article class="card talk">
       <div class="cardtop"><h3>Live transcript</h3><span class="meta" id="clock">Not started</span></div>
+      <p class="cue" id="cue" hidden></p>
       <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Live transcript">
         <p class="empty" id="empty">Start the call and the conversation appears here.</p>
       </div>
@@ -106,6 +113,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js" integrity="sha384-1zt/+hvN2dllTTC9DPNXfPrzLlCGtAgGX7sMObcI0t2LOW2juqMWBREw8ggQy0sN" crossorigin="anonymous"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>
