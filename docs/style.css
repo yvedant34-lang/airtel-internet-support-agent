@@ -1,0 +1,57 @@
+:root{--ember:#cc6437;--void:#0b0b0b;--coal:#272a2a;--bone:#edebe7;--white:#fff;--abyss:#050505;--steel:#484848;--ash:#cecece;
+--cond:'Pragmatica Cond','Barlow Condensed',Oswald,'Noto Sans Devanagari',sans-serif;--prose:Pragmatica,Inter,'Noto Sans Devanagari',sans-serif;--mono:'Roboto Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0;font-weight:400}
+html{scroll-behavior:smooth;background:var(--void);color-scheme:dark}
+body{background:var(--void);color:var(--white);font:400 14px/1.43 var(--cond);letter-spacing:-.02em;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+a{color:inherit}ul{list-style:none}i{font-style:normal;color:var(--ember);margin:0 6px}[hidden]{display:none!important}
+:focus-visible{outline:1px solid var(--ember);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:48px;z-index:9;background:var(--abyss);padding:10px 20px}
+.news{background:var(--abyss);border-bottom:1px solid var(--steel);font:11px/1.4 var(--mono);letter-spacing:-.22px;text-align:center;padding:11px 16px}
+.pill{display:inline-block;background:transparent;color:var(--white);border:1px solid var(--white);border-radius:1440px;padding:10px 20px;font:400 14px/1.43 var(--cond);letter-spacing:-.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}
+.pill:hover,.pill[aria-pressed=true]{border-color:var(--ember);color:var(--ember)}
+.pill:disabled{border-color:var(--steel);color:var(--ash);cursor:default}
+.big{padding:16px 40px;font-size:20px;line-height:1}
+.dark{color:var(--void);border-color:var(--void)}.dark:hover{color:var(--void);border-color:var(--ember)}
+.hero{min-height:calc(100svh - 38px);background:var(--void) url(ember.jpg) center/cover;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto;padding:20px 24px}
+.triad{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;width:100%;max-width:1400px;margin:0 auto;padding:0 24px 65px}
+.right{text-align:right}
+.centre{text-align:center;display:grid;justify-items:center;gap:20px}
+.mark{width:clamp(150px,22vh,220px);--v:0;overflow:visible}
+.pt{transition:transform .12s linear}
+.n{transform:translateY(calc(var(--v)*-22px))}.s{transform:translateY(calc(var(--v)*22px))}.e{transform:translateX(calc(var(--v)*22px))}.w{transform:translateX(calc(var(--v)*-22px))}
+.live .mark .pt{color:var(--ember)}.live .mark .pt path{stroke:var(--ember)}
+.wait .mark{animation:turn 3s linear infinite}@keyframes turn{to{transform:rotate(90deg)}}
+h1,h2{font-size:32px;line-height:1.05;letter-spacing:-.64px;text-wrap:balance}
+h3{font-size:20px;line-height:1;letter-spacing:-.4px}
+.status{font-size:20px;line-height:1.2;max-width:36ch;min-height:24px;text-wrap:balance}
+.status.bad{color:var(--white);border-top:1px solid var(--ember);padding-top:16px}
+.controls{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.meta{font:11px/1.4 var(--mono);letter-spacing:-.22px}
+section{max-width:1400px;margin:0 auto;padding:80px 24px;scroll-margin-top:0}
+.heading{text-align:center;display:grid;gap:16px;margin-bottom:40px}.heading h2{scroll-margin-top:100px}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px}
+.card{background:var(--coal);border-radius:10px;padding:32px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.badge{border:1px solid var(--ash);border-radius:1440px;padding:5px 11px}
+dl{width:100%}dt{color:var(--ash)}dd{font-size:24px;line-height:1.2;letter-spacing:-.48px;margin-bottom:10px;white-space:nowrap}
+.say{font-size:20px;line-height:1.2;border-left:1px solid var(--ember);padding-left:16px}
+.then,.rules p,.note{font:15px/1.4 var(--prose);letter-spacing:-.01em;text-transform:none;color:var(--ash)}
+.note{text-align:center;margin-top:24px}
+.talk{height:480px;gap:16px}.cardtop{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:16px}
+.log{flex:1;width:100%;min-height:0;overflow-y:auto;border-top:1px solid var(--steel);padding-top:16px;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+.line{display:grid;gap:5px;max-width:88%}.line span{color:var(--ash)}
+.line p,.empty{font:15px/1.4 var(--prose);letter-spacing:-.01em;text-transform:none;overflow-wrap:anywhere}
+.line.user{align-self:flex-end;text-align:right}.line.user p{border-right:1px solid var(--ember);padding-right:12px}
+.line.interim p{color:var(--ash)}.empty{color:var(--ash)}
+.ticket{width:100%;border-top:1px solid var(--ember);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.ticket strong{font-size:32px;line-height:1;letter-spacing:0}
+.bone{background:var(--bone);color:var(--void);max-width:none;text-align:center;display:grid;justify-items:center;gap:32px}
+.bone ul{display:flex;gap:65px;flex-wrap:wrap;justify-content:center}.bone li{display:grid;gap:8px;max-width:22ch}.bone b{font-size:32px;line-height:1.05}
+.bone :focus-visible{outline-color:var(--void)}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.rules li{border-top:1px solid var(--ember);padding-top:20px;display:grid;gap:16px;align-content:start}
+footer{max-width:1400px;margin:0 auto;padding:40px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.talk{grid-column:1/-1}.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.triad{grid-template-columns:1fr 1fr;align-content:center;padding:20px 20px 40px}.centre{grid-column:1/-1;grid-row:1}.bar{padding:16px 20px}
+.grid,.rules{grid-template-columns:1fr}section{padding:65px 20px}.talk{height:420px}body:not(.live) .talk{order:4}.bone ul{gap:32px;flex-direction:column}
+.live .controls{position:fixed;left:0;right:0;bottom:0;background:var(--abyss);border-top:1px solid var(--steel);padding:16px 20px calc(16px + env(safe-area-inset-bottom));z-index:5}.live footer{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait .mark{animation:none}.pt{transition:none}}

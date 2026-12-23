@@ -25,6 +25,7 @@ Test caller: mobile `9100000204`, last four digits `3388`, "no internet since mo
 | [evals/](evals) | Eval set, results and the log of failed runs with fixes |
 | [deck/](deck) | Pitch deck |
 | [docs/one_pager.md](docs/one_pager.md) | One-page summary |
+| [docs/defence_sheet.md](docs/defence_sheet.md) | Likely questions and a 60-second demo |
 | [scripts/](scripts) | Builds the eval set, the deck and the business case |
 
 ## Rebuild it

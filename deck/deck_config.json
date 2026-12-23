@@ -9,7 +9,7 @@
   "tts": "ElevenLabs v4 Turbo"
  },
  "stack_notes": "Why this stack. Deepgram nova-3: set to its Hindi-English mode, for callers who mix both in one sentence. GPT-5.6 Luna: same flat rate as GPT-5.4 mini, chosen after GPT-5.4 mini kept breaking script rules in our tests; GPT-4.1 mini was ruled out because Bolna retires it on 31 December 2026. ElevenLabs v4 Turbo: Bolna's low-latency pick. All three are inside the flat account rate. At 10,000 calls a day: move to Indian servers for data residency, raise concurrency, and add provider fallbacks.",
- "fallback_line": "Every tool speaks a line while it runs. Class key and Bolna key are kept out of this deck and the public repo.",
+ "fallback_line": "Transfer Call is designed but not set up yet: it needs a phone number. Secret keys are kept out of this deck and the public repo.",
  "latency_median": "",
  "latency_worst": "",
  "latency_note": "From Bolna Call History, voice calls only. Chat timings are not mixed in.",

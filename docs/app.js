@@ -1,0 +1,110 @@
+// Public web-call key: it can only start calls to this account's agents, from this site, within a daily limit.
+const AGENT_ID = '7cee22a6-d677-4df4-9f49-64d67f6147b5';
+const PUBLIC_KEY = 'pk_6c39b80c3e05729ebabc245d41433648';
+
+const $ = id => document.getElementById(id);
+const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid') };
+const ERRORS = {
+  microphone_denied: 'The microphone is blocked. Allow it in your browser settings, then start again.',
+  at_capacity: 'The call limit is reached for now. Try again in a few minutes.',
+  mint_failed: 'The call could not be set up. Check your connection and try again.',
+  connect_failed: 'The call could not connect. Check your connection and try again.',
+  call_rejected: 'The agent did not take the call. Try again in a moment.',
+  autoplay_blocked: 'Your browser blocked the sound. Press start call again.'
+};
+let call, timer, startedAt, failed;
+
+function say(text, bad) { ui.status.textContent = text; ui.status.classList.toggle('bad', !!bad); }
+
+function view(state) { // idle | wait | live
+  document.body.classList.toggle('wait', state === 'wait');
+  document.body.classList.toggle('live', state === 'live');
+  ui.start.hidden = state === 'live';
+  ui.start.disabled = state === 'wait';
+  ui.start.textContent = state === 'wait' ? 'Connecting' : startedAt ? 'Call again' : 'Start call';
+  ui.mute.hidden = state !== 'live';
+  ui.end.hidden = state === 'idle';
+  ui.end.textContent = state === 'wait' ? 'Cancel' : 'End call';
+  if (state !== 'live') { ui.mark.style.setProperty('--v', 0); clearInterval(timer); setMuted(false); }
+}
+
+function setMuted(on) {
+  if (call && call.getState() === 'active') call.setMuted(on);
+  ui.mute.setAttribute('aria-pressed', on);
+  ui.mute.textContent = on ? 'Unmute' : 'Mute';
+}
+
+function tick() {
+  const s = Math.floor((Date.now() - startedAt) / 1000);
+  ui.clock.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+// The agent reads the ID one character at a time: "A, T, 4, 2, 9, 1, 5".
+function findTicket(lines) {
+  for (const l of lines) {
+    if (l.role !== 'assistant' || l.interim) continue;
+    const m = l.text.match(/\bA[\s,.\-]*T((?:[\s,.\-]*\d){5})(?!\d)/i);
+    if (m) return 'AT-' + m[1].replace(/\D/g, '');
+  }
+  return '';
+}
+
+function draw() {
+  const lines = call.getTranscript();
+  const stick = ui.log.scrollHeight - ui.log.scrollTop - ui.log.clientHeight < 60;
+  ui.log.replaceChildren(...lines.map(l => {
+    const row = document.createElement('div'), who = document.createElement('span'), text = document.createElement('p');
+    row.className = `line ${l.role}${l.interim ? ' interim' : ''}`;
+    who.textContent = l.role === 'user' ? 'You' : 'Agent';
+    text.textContent = l.text;
+    row.append(who, text);
+    return row;
+  }));
+  if (stick) ui.log.scrollTop = ui.log.scrollHeight;
+  const id = findTicket(lines);
+  ui.ticket.hidden = !id;
+  ui.ticketId.textContent = id;
+}
+
+function fail(e) {
+  if (failed) return;
+  failed = true;
+  view('idle');
+  say(ERRORS[e && e.code] || 'The call stopped. Try again.', true);
+}
+
+function create() {
+  const c = new BolnaWebCall({ publicKey: PUBLIC_KEY, agentId: AGENT_ID, transcript: 'interim' });
+  c.on('call-start', () => {
+    startedAt = Date.now();
+    view('live'); tick();
+    timer = setInterval(tick, 1000);
+    say('Connected. Say your mobile number when asked.');
+    if (matchMedia('(max-width:720px)').matches) document.querySelector('.talk').scrollIntoView({ block: 'start' });
+  });
+  c.on('volume-level', v => ui.mark.style.setProperty('--v', Math.min(1, v * 2).toFixed(2)));
+  c.on('transcript', draw);
+  c.on('error', fail);
+  c.on('call-end', ({ reason }) => {
+    if (reason === 'failed') return fail();
+    if (failed) return;
+    view('idle');
+    say(startedAt ? 'Call ended. Thank you for trying it.' : 'Call cancelled.');
+  });
+  return c;
+}
+
+ui.start.addEventListener('click', async () => {
+  if (!window.BolnaWebCall) return say('The call tool did not load. Refresh the page and try again.', true);
+  call = call || create();
+  failed = false; startedAt = 0;
+  ui.ticket.hidden = true;
+  ui.log.replaceChildren();
+  ui.clock.textContent = 'Connecting';
+  view('wait');
+  say('Allow the microphone if your browser asks.');
+  try { await call.start(); } catch (e) { if (document.body.classList.contains('wait')) fail(e); }
+  if (!startedAt) ui.clock.textContent = 'Not started';
+});
+ui.end.addEventListener('click', () => call && call.stop());
+ui.mute.addEventListener('click', () => setMuted(!call.isMuted()));
