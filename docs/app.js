@@ -3,7 +3,7 @@ const AGENT_ID = '7cee22a6-d677-4df4-9f49-64d67f6147b5';
 const PUBLIC_KEY = 'pk_6c39b80c3e05729ebabc245d41433648';
 
 const $ = id => document.getElementById(id);
-const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid') };
+const ui = { start: $('start'), mute: $('mute'), end: $('end'), status: $('status'), log: $('log'), clock: $('clock'), mark: $('mark'), ticket: $('ticket'), ticketId: $('ticketid'), handoff: $('handoff'), handoffText: $('handofftext') };
 const ERRORS = {
   microphone_denied: 'The microphone is blocked. Allow it in your browser settings, then start again.',
   at_capacity: 'The call limit is reached for now. Try again in a few minutes.',
@@ -49,6 +49,20 @@ function findTicket(lines) {
   return '';
 }
 
+// When a caller asks for a person, the agent says a short summary and then this fixed line.
+const NO_TRANSFER = /(?:I['’]m sorry,? )?I can(?:['’]t|not) connect you to a person right now|माफ़ कीजिए,? अभी किसी person से connect/i;
+function findHandoff(lines) {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i].role !== 'assistant' || lines[i].interim) continue;
+    const at = lines[i].text.search(NO_TRANSFER);
+    if (at < 0) continue;
+    if (at > 0) return lines[i].text.slice(0, at).trim();
+    const before = lines[i - 1];
+    return before && before.role === 'assistant' ? before.text.trim() : '';
+  }
+  return '';
+}
+
 function draw() {
   const lines = call.getTranscript();
   const stick = ui.log.scrollHeight - ui.log.scrollTop - ui.log.clientHeight < 60;
@@ -64,6 +78,9 @@ function draw() {
   const id = findTicket(lines);
   ui.ticket.hidden = !id;
   ui.ticketId.textContent = id;
+  const note = findHandoff(lines);
+  ui.handoff.hidden = !note;
+  ui.handoffText.textContent = note;
 }
 
 function fail(e) {
@@ -77,6 +94,7 @@ function create() {
   const c = new BolnaWebCall({ publicKey: PUBLIC_KEY, agentId: AGENT_ID, transcript: 'interim' });
   c.on('call-start', () => {
     startedAt = Date.now();
+    document.body.classList.add('called');
     view('live'); tick();
     timer = setInterval(tick, 1000);
     say('Connected. Say your mobile number when asked.');
@@ -98,7 +116,7 @@ ui.start.addEventListener('click', async () => {
   if (!window.BolnaWebCall) return say('The call tool did not load. Refresh the page and try again.', true);
   call = call || create();
   failed = false; startedAt = 0;
-  ui.ticket.hidden = true;
+  ui.ticket.hidden = ui.handoff.hidden = true;
   ui.log.replaceChildren();
   ui.clock.textContent = 'Connecting';
   view('wait');

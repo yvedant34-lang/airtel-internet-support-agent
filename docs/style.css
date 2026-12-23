@@ -45,6 +45,7 @@ dl{width:100%}dt{color:var(--ash)}dd{font-size:24px;line-height:1.2;letter-spaci
 .line.interim p{color:var(--ash)}.empty{color:var(--ash)}
 .ticket{width:100%;border-top:1px solid var(--ember);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
 .ticket strong{font-size:32px;line-height:1;letter-spacing:0}
+.handoff{width:100%;border-top:1px solid var(--ember);padding-top:16px;display:grid;gap:10px}.handoff p:not(.meta){font:15px/1.4 var(--prose);letter-spacing:-.01em;text-transform:none}.handoff .meta{color:var(--ash)}
 .bone{background:var(--bone);color:var(--void);max-width:none;text-align:center;display:grid;justify-items:center;gap:32px}
 .bone ul{display:flex;gap:65px;flex-wrap:wrap;justify-content:center}.bone li{display:grid;gap:8px;max-width:22ch}.bone b{font-size:32px;line-height:1.05}
 .bone :focus-visible{outline-color:var(--void)}
@@ -52,6 +53,6 @@ dl{width:100%}dt{color:var(--ash)}dd{font-size:24px;line-height:1.2;letter-spaci
 footer{max-width:1400px;margin:0 auto;padding:40px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.talk{grid-column:1/-1}.rules{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.triad{grid-template-columns:1fr 1fr;align-content:center;padding:20px 20px 40px}.centre{grid-column:1/-1;grid-row:1}.bar{padding:16px 20px}
-.grid,.rules{grid-template-columns:1fr}section{padding:65px 20px}.talk{height:420px}body:not(.live) .talk{order:4}.bone ul{gap:32px;flex-direction:column}
+.grid,.rules{grid-template-columns:1fr}section{padding:65px 20px}.talk{height:420px}body:not(.called) .talk{order:4}.bone ul{gap:32px;flex-direction:column}
 .live .controls{position:fixed;left:0;right:0;bottom:0;background:var(--abyss);border-top:1px solid var(--steel);padding:16px 20px calc(16px + env(safe-area-inset-bottom));z-index:5}.live footer{padding-bottom:110px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wait .mark{animation:none}.pt{transition:none}}

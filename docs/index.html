@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed&family=Inter&family=Noto+Sans+Devanagari&family=Roboto+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <a class="skip" href="#call">Skip to the call</a>
@@ -59,6 +59,7 @@
         <p class="empty" id="empty">Start the call and the conversation appears here.</p>
       </div>
       <div class="ticket" id="ticket" hidden><span>Ticket raised</span><strong id="ticketid"></strong></div>
+      <div class="handoff" id="handoff" hidden><h3>Handoff summary</h3><p id="handofftext"></p><p class="meta">Not sent to anyone. No transfer number is set up yet.</p></div>
     </article>
     <article class="card">
       <span class="badge">01</span><h3>Line fault</h3>
@@ -83,8 +84,8 @@
 </section>
 
 <section class="bone" aria-label="Test results">
-  <p>The 12 test scenarios, typed in chat</p>
-  <ul><li><b>10</b>Pass</li><li><b>1</b>Fails: no transfer number yet</li><li><b>1</b>Needs a voice call</li></ul>
+  <p>The 12 test scenarios, by voice or chat</p>
+  <ul><li><b>11</b>Pass</li><li><b>1</b>Fails: no transfer number yet</li></ul>
   <a class="pill dark" href="https://github.com/yvedant34-lang/airtel-internet-support-agent/tree/main/evals">See every test</a>
 </section>
 
@@ -94,7 +95,7 @@
     <li><h3>Share details early</h3><p>It says nothing about an account until the number and last four digits match. Two tries, then it stops.</p></li>
     <li><h3>Raise a ticket without a yes</h3><p>It reads a summary first. “Maybe” does not count, and each yes gives one ticket.</p></li>
     <li><h3>Guess</h3><p>It only says causes, times and balances that a system check returned on this call.</p></li>
-    <li><h3>Pretend to transfer you</h3><p>No transfer number is set up yet, so it tells you it cannot connect you to a person.</p></li>
+    <li><h3>Pretend to transfer you</h3><p>No transfer number is set up yet, so it says so, gives a handoff summary and offers a ticket instead.</p></li>
   </ul>
 </section>
 </main>
@@ -105,6 +106,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js" integrity="sha384-1zt/+hvN2dllTTC9DPNXfPrzLlCGtAgGX7sMObcI0t2LOW2juqMWBREw8ggQy0sN" crossorigin="anonymous"></script>
-<script src="app.js"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
