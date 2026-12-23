@@ -1,0 +1,19 @@
+{
+ "presenter": "Vedant Yadav",
+ "web_call_link": "https://yvedant34-lang.github.io/airtel-internet-support-agent/",
+ "recording_link": "",
+ "agent_id": "7cee22a6-d677-4df4-9f49-64d67f6147b5",
+ "stack": {
+  "stt": "Deepgram nova-3",
+  "llm": "GPT-5.6 Luna",
+  "tts": "ElevenLabs v4 Turbo"
+ },
+ "stack_notes": "Why this stack. Deepgram nova-3: set to its Hindi-English mode, for callers who mix both in one sentence. GPT-5.6 Luna: same flat rate as GPT-5.4 mini, chosen after GPT-5.4 mini kept breaking script rules in our tests; GPT-4.1 mini was ruled out because Bolna retires it on 31 December 2026. ElevenLabs v4 Turbo: Bolna's low-latency pick. All three are inside the flat account rate. At 10,000 calls a day: move to Indian servers for data residency, raise concurrency, and add provider fallbacks.",
+ "fallback_line": "Every tool speaks a line while it runs. Class key and Bolna key are kept out of this deck and the public repo.",
+ "latency_median": "",
+ "latency_worst": "",
+ "latency_note": "From Bolna Call History, voice calls only. Chat timings are not mixed in.",
+ "proof_title": "",
+ "proof_notes": "Pending results are shown as pending. A scenario passes only if tool order, parameters and speech are all correct. The eval set also holds 8 added cases, reported separately, and 16 API checks run by curl on 23 December, all of which matched the pack.",
+ "proof_footer": "A pass needs the right tools, in the right order, with the right data and words. Scenarios are the 12 in the Mesa pack, pages 23 and 24. Added cases and API checks are reported separately in the eval set."
+}

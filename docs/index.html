@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internet support voice agent: student demo</title>
+<style>
+:root{--red:#d7141a;--ink:#1c1c1e;--soft:#5c5c63;--line:#e4e4e8;--bg:#f7f7f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 120px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:20px;margin:36px 0 10px}p{margin:0 0 12px}
+.note{border-left:4px solid var(--red);padding:4px 0 4px 14px;color:var(--soft);margin:0 0 24px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}
+code{font:16px ui-monospace,Menlo,monospace;white-space:nowrap}a{color:#a80f14}
+#msg{color:#a80f14;min-height:1.5em}
+</style></head><body><main>
+<h1>Talk to the internet support agent</h1>
+<p class="note">Student project for Mesa MRS #4. Mock data only. Not an Airtel product or service. Do not say real account details.</p>
+<bolna-widget agent-id="7cee22a6-d677-4df4-9f49-64d67f6147b5" public-key="pk_6c39b80c3e05729ebabc245d41433648" variant="card" heading="Start the call" subheading="English or Hindi. Allow the microphone." color="#d7141a"></bolna-widget>
+<p id="msg" role="status"></p>
+<h2>Use one of these test callers</h2>
+<div class="wrap"><table><thead><tr><th>Mobile</th><th>Last 4 digits</th><th>Say</th></tr></thead><tbody>
+<tr><td><code>9100000204</code></td><td><code>3388</code></td><td>No internet since morning</td></tr>
+<tr><td><code>9100000201</code></td><td><code>4821</code></td><td>My internet is down</td></tr>
+<tr><td><code>9100000202</code></td><td><code>1137</code></td><td>My mobile data stopped</td></tr>
+</tbody></table></div>
+<h2>Good to know</h2>
+<p>Calls end after 5 minutes, and there is a daily limit. The agent cannot connect you to a person yet: no transfer number is set up.</p>
+<p><a href="https://github.com/yvedant34-lang/airtel-internet-support-agent">Code, prompt and test results on GitHub</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+<script>document.querySelector('bolna-widget').addEventListener('error',e=>{document.getElementById('msg').textContent='The call could not start ('+((e.detail&&e.detail.code)||'unknown')+'). Check microphone access, or try again later.'})</script>
+</body></html>
