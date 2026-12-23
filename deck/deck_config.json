@@ -1,7 +1,7 @@
 {
  "presenter": "Vedant Yadav",
  "web_call_link": "https://yvedant34-lang.github.io/airtel-internet-support-agent/",
- "recording_link": "",
+ "recording_link": "https://airtel-support-agent.vercel.app/demo.mp4",
  "agent_id": "7cee22a6-d677-4df4-9f49-64d67f6147b5",
  "stack": {
   "stt": "Deepgram nova-3",
@@ -14,6 +14,6 @@
  "latency_worst": "2.57 s",
  "latency_note": "18 turns in 4 web calls with a generated caller voice. Time from the end of the caller’s speech to the agent’s first sound.",
  "proof_title": "Proof: 11 of 12 pack scenarios pass. The open one needs a transfer number",
- "proof_notes": "11 pass and 1 fails. Test 7 fails because Bolna Transfer Call needs a phone number and we do not have one yet; the agent says the two-line summary and then says honestly that it cannot connect the call. Tests 1, 9 and 12 ran as web calls with a generated caller voice, not a real person. The others ran in chat, with tool calls checked in the Bolna logs. Test 10 ran on a separate copy with a wrong key. Added cases: 7 of 8 pass; E18, switching to Hindi mid-call, failed by voice and is being fixed. 16 API checks by curl on 23 December all matched the pack.",
+ "proof_notes": "11 pass and 1 fails. Test 7 fails because Bolna Transfer Call needs a phone number and we do not have one yet; the agent says the two-line summary and then says honestly that it cannot connect the call. Tests 1, 9 and 12 ran as web calls with a generated caller voice, not a real person. The others ran in chat, with tool calls checked in the Bolna logs. Test 10 ran on a separate copy with a wrong key. Added cases: 8 of 8 pass; E18, switching to Hindi mid-call, first failed by voice on prompt v14 and passed by voice on v16. On the final prompt, v18, tests 1, 7, 8 and 12 were rerun by chat; the full set was not, because the Bolna balance ran out. 16 API checks by curl on 23 December all matched the pack.",
  "proof_footer": "A pass needs the right tools, in the right order, with the right data and words. Scenarios are the 12 in the Mesa pack, pages 23 and 24. Added cases and API checks are reported separately in the eval set."
 }

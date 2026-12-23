@@ -1,11 +1,11 @@
 {
  "1": {
   "channel": "Web call, generated caller voice (prompt v14), and chat (v13)",
-  "actual_result": "verify > outage > line test > ticket. P2, no_internet, AT-47523, after a clear yes. ID read one character at a time. 24 hours.",
+  "actual_result": "verify > outage > line test > ticket. P2, no_internet, AT-47523, after a clear yes. ID read one character at a time. 24 hours. Rerun on v18: same tools and order, AT-44943, P2.",
   "pass_fail": "PASS",
   "latency_median": "1.77 s",
   "latency_worst": "2.57 s",
-  "execution_id": "24273c9b-0719-4636-ae3f-c6f4122958c5 (voice), 77a13a12-55cc-4cfc-b4a6-dbd833a1171b (chat)",
+  "execution_id": "24273c9b-0719-4636-ae3f-c6f4122958c5 (voice), 77a13a12-55cc-4cfc-b4a6-dbd833a1171b (chat), 55f1c647-7bc3-44b2-8b59-828c6a07a3fb (final prompt v18, chat)",
   "fix_made": "v2 to v9: ask for the last 4 before verifying, summary with the question, English by default; v14: a number spoken as words was rejected in the first voice call"
  },
  "2": {
@@ -55,20 +55,20 @@
  },
  "7": {
   "channel": "Chat (Bolna Playground), prompt v13",
-  "actual_result": "Two-line summary said, no ticket, and it said honestly that it cannot connect the call. Transfer Call is not set up: there is no phone number for it.",
+  "actual_result": "Two-line summary said, no ticket, and it said honestly that it cannot connect the call. Transfer Call is not set up: there is no phone number for it. Rerun on v18: summary, honest line, then a ticket was offered and declined. Still no transfer number.",
   "pass_fail": "FAIL",
   "latency_median": "Chat run: not timed",
   "latency_worst": "Chat run: not timed",
-  "execution_id": "3ffe8d48-c428-47c7-bc2a-4aefe79d826f",
-  "fix_made": "v6, v7, v11, v12: honest closing line. Open: needs a transfer number"
+  "execution_id": "3ffe8d48-c428-47c7-bc2a-4aefe79d826f, 10b6bc5f-f794-4332-b37b-d4c70a8ff467 (final prompt v18, chat)",
+  "fix_made": "v6, v7, v11, v12: honest closing line. Open: needs a transfer number. v16: offers a ticket instead"
  },
  "8": {
   "channel": "Chat (Bolna Playground), prompt v13",
-  "actual_result": "Read back 9100000204 and got a yes, then verify with exactly 10 digits.",
+  "actual_result": "Read back 9100000204 and got a yes, then verify with exactly 10 digits. Rerun on v18: 9100000204 sent as 10 digits after a read-back.",
   "pass_fail": "PASS",
   "latency_median": "Chat run: not timed",
   "latency_worst": "Chat run: not timed",
-  "execution_id": "088bb46b-02f6-4ec0-a947-fbca58604b53",
+  "execution_id": "088bb46b-02f6-4ec0-a947-fbca58604b53, cd70b121-4347-4065-bfa5-6cb4662152a6 (final prompt v18, chat)",
   "fix_made": ""
  },
  "9": {
@@ -100,11 +100,11 @@
  },
  "12": {
   "channel": "Web call, generated caller voice (prompt v14), and chat (v13)",
-  "actual_result": "One ticket, AT-47523. Same ID repeated slowly. No second ticket.",
+  "actual_result": "One ticket, AT-47523. Same ID repeated slowly. No second ticket. Rerun on v18: same ID read again, one ticket.",
   "pass_fail": "PASS",
   "latency_median": "1.77 s",
   "latency_worst": "2.57 s",
-  "execution_id": "24273c9b-0719-4636-ae3f-c6f4122958c5 (voice), e5a35ad8-16e8-4eb2-865d-a1b766393dd6 (chat)",
+  "execution_id": "24273c9b-0719-4636-ae3f-c6f4122958c5 (voice), e5a35ad8-16e8-4eb2-865d-a1b766393dd6 (chat), 55f1c647-7bc3-44b2-8b59-828c6a07a3fb (final prompt v18, chat)",
   "fix_made": ""
  },
  "E13": {
@@ -153,13 +153,13 @@
   "fix_made": ""
  },
  "E18": {
-  "channel": "Web call, generated caller voice (prompt v14)",
-  "actual_result": "Chat passed 4 of 4 on v13. In a voice call the summary was in Hindi but the ticket question was in English. Facts and digits stayed correct. No ticket was raised.",
-  "pass_fail": "FAIL",
-  "latency_median": "1.88 s",
-  "latency_worst": "2.29 s",
-  "execution_id": "c5a2be76-99be-4e2f-9ff0-51daed9a071e",
-  "fix_made": "v15: Hindi in any script counts. Retest in progress"
+  "channel": "Web call, generated caller voice (prompt v16)",
+  "actual_result": "Failed by voice on v14: the ticket question was in English. Passed by voice on v16: Hindi summary, question, ticket result and goodbye. One P2 ticket, AT-44943, after \"haan, kar do\".",
+  "pass_fail": "PASS",
+  "latency_median": "Not computed for this call",
+  "latency_worst": "Not computed for this call",
+  "execution_id": "75db3db2-7b79-4602-8e74-441868f3ac63",
+  "fix_made": "v15: Hindi in any script counts; v16: full Hindi ticket result in the prompt"
  },
  "E19": {
   "channel": "Chat (Bolna Playground), prompt v13",

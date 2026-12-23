@@ -17,6 +17,8 @@ Get number and read it back → `verify_account` → data left? → `check_outag
 
 Test caller: mobile `9100000204`, last four digits of the **account number** `3388`, "no internet since morning". Your own mobile number will not be found: the sandbox only knows its test callers. The page shows what to say at each step. Up to two calls can run at once.
 
+**Watch the demo (5 min 32 s, with sound): https://airtel-support-agent.vercel.app/demo.mp4**
+
 ## What is here
 | Path | What |
 |---|---|
@@ -24,7 +26,7 @@ Test caller: mobile `9100000204`, last four digits of the **account number** `33
 | [tools/](tools) | The four tool definitions. The key is a placeholder |
 | [evals/](evals) | Eval set, results and the log of failed runs with fixes |
 | [deck/](deck) | Pitch deck |
-| [docs/one_pager.md](docs/one_pager.md) | One-page summary |
+| [one-pager/](one-pager) | One-page summary with the prompt, tool JSON and test log together |
 | [docs/defence_sheet.md](docs/defence_sheet.md) | Likely questions and a 60-second demo |
 | [scripts/](scripts) | Builds the eval set, the deck and the business case |
 
@@ -34,10 +36,13 @@ Test caller: mobile `9100000204`, last four digits of the **account number** `33
 3. Run the scenarios in `evals/eval_set.csv`.
 
 ## Results
-<!--RESULTS-->
+**11 of 12 pack scenarios pass, and 8 of 8 added cases.** Test 7 fails: no transfer number is set up. The passes come from several prompt versions; on the final prompt, v18, tests 1, 7, 8 and 12 were rerun. Details: [evals/test_log.md](evals/test_log.md).
+
+Voice latency: median 1.8 s, worst 2.57 s, over 18 turns in 4 web calls on earlier prompts.
 
 ## Known gaps
-- **Handoff to a person.** Transfer Call needs a phone number and has not been set up or tested. Until then the agent says it cannot connect the call.
+- **Handoff to a person.** Transfer Call needs a phone number and has not been set up or tested. Until then the agent says it cannot connect the call and offers a ticket instead.
+- **Unclear short replies.** In one voice call "hmm, maybe" was heard as Hindi, and the agent asked again in Hindi. It did not raise a ticket.
 - **Telegram or other notifications.** The pack gives no endpoint, so none was invented.
 - **Consent is a prompt rule.** In production the ticket API should also refuse a request with no confirmation.
 - **Verification** is mobile plus last four digits, as in the pack. Production needs a one-time code.

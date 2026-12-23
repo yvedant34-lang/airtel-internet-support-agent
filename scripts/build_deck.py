@@ -88,7 +88,7 @@ s=slide(4,'Call it now: from “no internet” to a ticket in one call',
  'Open the link, allow the microphone, and follow the script on the right. If the room is loud, play the recording. Test the link in a private window before presenting.')
 text(s,.6,1.85,5.6,.35,'Web-call link',14,True,RED)
 L=cfg['web_call_link']; text(s,.6,2.2,5.6,.8,[[(L or 'Pending: added when the agent is live',{'u':L} if L else {})]],18,True,INK if L else GR)
-text(s,.6,3.45,5.6,.35,'60-second recording',14,True,RED)
+text(s,.6,3.45,5.6,.35,'Demo recording',14,True,RED)
 L=cfg['recording_link']; text(s,.6,3.8,5.6,.8,[[(L or 'Pending: recorded from a real web call',{'u':L} if L else {})]],18,True,INK if L else GR)
 text(s,.6,5.05,5.6,.35,'Bolna agent ID',14,True,RED); text(s,.6,5.4,5.6,.4,cfg['agent_id'] or 'Pending',14)
 table(s,6.7,1.85,[1.5,4.5],[['Try this','Test caller: Kiran'],['Mobile','91000 00204'],['Last 4','3388'],['Say','“No internet since morning”'],['Then','“No, still down” after the cable check'],['Then','“Yes” to the ticket summary'],['Listen for','A ticket ID, one character at a time']],.6,14)
